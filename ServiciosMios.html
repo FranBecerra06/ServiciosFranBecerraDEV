@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0f1a" />
+<title>TechSoluciones | Diseño web y soporte informático</title>
+<meta name="description" content="Diseño y desarrollo web, montaje y reparación de ordenadores, redes y asistencia técnica. Consulta tarifas transparentes y solicita presupuesto para tu proyecto." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="TechSoluciones | Diseño web y soporte informático" />
+<meta property="og:description" content="Diseño web y soluciones informáticas para particulares, autónomos y pequeños negocios. Consulta tarifas y solicita presupuesto." />
+
+<!-- Fuentes -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #0b0f1a;
+    --bg-soft: #111827;
+    --card: #151d2e;
+    --line: rgba(255,255,255,.08);
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --brand: #22d3ee;
+    --brand-2: #a78bfa;
+    --accent: #34d399;
+    --warning: #fbbf24;
+    --radius: 18px;
+    --shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:88px}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.12), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(167,139,250,.15), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block}
+  .container{width:min(1180px, 92%); margin-inline:auto}
+  .skip-link{position:absolute; left:12px; top:-60px; z-index:100; padding:10px 16px; border-radius:8px; background:var(--text); color:var(--bg)}
+  .skip-link:focus{top:12px}
+  :focus-visible{outline:3px solid var(--brand); outline-offset:4px}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter: blur(14px);
+    background: rgba(11,15,26,.72);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.15rem;
+  }
+  .logo-mark{
+    width:36px; height:36px; border-radius:10px;
+    background: linear-gradient(135deg,var(--brand),var(--brand-2));
+    display:grid; place-items:center;
+    color:#0b0f1a; font-weight:800;
+  }
+  .nav-links{display:flex; gap:26px; align-items:center}
+  .nav-links a{color:var(--muted); font-size:.95rem; transition:.2s}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 20px; border-radius:999px; font-weight:600; font-size:.95rem;
+    border:1px solid transparent; cursor:pointer; transition:.25s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#0b0f1a;
+    box-shadow:0 10px 30px rgba(34,211,238,.25);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 16px 40px rgba(34,211,238,.35)}
+  .btn-ghost{border-color:var(--line); color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.05)}
+
+  .menu-toggle{display:none; background:none; border:0; color:var(--text); font-size:1.6rem; cursor:pointer}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:90px 0 70px; position:relative}
+  .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:50px; align-items:center}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 14px; border-radius:999px;
+    background:rgba(34,211,238,.1); border:1px solid rgba(34,211,238,.35);
+    color:var(--brand); font-size:.85rem; font-weight:600;
+    margin-bottom:22px;
+  }
+  .badge .dot{width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent)}
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(2.2rem, 5vw, 3.6rem);
+    line-height:1.1; letter-spacing:-.02em; margin-bottom:20px;
+  }
+  h1 span{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p{color:var(--muted); font-size:1.1rem; max-width:560px; margin-bottom:32px}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap}
+  .hero-card{
+    background:linear-gradient(160deg, var(--card), #0f1626);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .hero-card::before{
+    content:""; position:absolute; inset:-2px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    opacity:.15; filter:blur(40px); z-index:0;
+  }
+  .hero-card > *{position:relative; z-index:1}
+  .hc-title{font-size:.9rem; color:var(--muted); text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px}
+  .hc-item{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px dashed var(--line); font-size:.95rem}
+  .hc-item:last-child{border-bottom:0}
+  .hc-item b{color:var(--accent)}
+  .hc-link{display:inline-flex; margin-top:14px; color:var(--brand); font-weight:600}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:80px 0}
+  .section-head{text-align:center; max-width:680px; margin:0 auto 50px}
+  .section-head .kicker{color:var(--brand); font-weight:600; font-size:.9rem; text-transform:uppercase; letter-spacing:.15em}
+  .section-head h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.8rem,3.5vw,2.5rem); margin:12px 0 14px; letter-spacing:-.01em}
+  .section-head p{color:var(--muted)}
+
+  /* ---------- SERVICIOS ---------- */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .service{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; transition:.3s; position:relative; overflow:hidden;
+  }
+  .service:hover{transform:translateY(-4px); border-color:rgba(34,211,238,.4); box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .service-icon{
+    width:52px; height:52px; border-radius:14px; display:grid; place-items:center;
+    background:linear-gradient(135deg, rgba(34,211,238,.18), rgba(167,139,250,.18));
+    color:var(--brand); font-size:1.5rem; margin-bottom:18px;
+    border:1px solid rgba(34,211,238,.25);
+  }
+  .service h3{font-size:1.15rem; margin-bottom:8px}
+  .service p{color:var(--muted); font-size:.92rem; margin-bottom:14px}
+  .service .price{font-weight:700; color:var(--accent); font-size:.95rem}
+  .service-featured{grid-column:span 2; border-color:rgba(34,211,238,.35); background:linear-gradient(145deg,rgba(34,211,238,.09),var(--card) 55%,rgba(167,139,250,.08))}
+  .feature-list{list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 18px; margin:18px 0 22px; color:var(--muted); font-size:.9rem}
+  .feature-list li::before{content:"✓"; color:var(--brand); font-weight:800; margin-right:9px}
+  .service-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+
+  /* ---------- PRECIOS ---------- */
+  .pricing-wrap{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .pricing-group + .pricing-group{margin-top:62px}
+  .pricing-group-title{font-family:'Space Grotesk',sans-serif; font-size:1.55rem; margin-bottom:8px}
+  .pricing-group-intro{color:var(--muted); margin-bottom:24px}
+  .web-pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .price-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px; transition:.3s;
+  }
+  .price-card:hover{transform:translateY(-4px); border-color:rgba(167,139,250,.4)}
+  .price-card h3{font-family:'Space Grotesk',sans-serif; font-size:1.3rem; margin-bottom:6px}
+  .price-card .sub{color:var(--muted); font-size:.88rem; margin-bottom:20px}
+  .price-list{list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:22px}
+  .price-list li{display:flex; justify-content:space-between; font-size:.92rem; padding-bottom:10px; border-bottom:1px dashed var(--line)}
+  .price-list li:last-child{border-bottom:0; padding-bottom:0}
+  .price-list li span:first-child{color:var(--muted)}
+  .price-list li span:last-child{font-weight:700; color:var(--text)}
+  .price-card .note{font-size:.8rem; color:var(--muted); margin-top:10px}
+  .web-price-card{display:flex; flex-direction:column; min-height:100%}
+  .web-price-card .price-amount{font-family:'Space Grotesk',sans-serif; font-size:1.65rem; font-weight:700; color:var(--brand); margin:4px 0 12px}
+  .web-price-card p{color:var(--muted); font-size:.9rem; margin-bottom:20px}
+  .web-price-card .btn{margin-top:auto; align-self:flex-start}
+  .web-price-card.featured{border-color:rgba(34,211,238,.5); box-shadow:0 12px 40px rgba(34,211,238,.1)}
+  .web-price-card.featured .price-amount{color:var(--accent)}
+
+  /* ---------- PACKS ---------- */
+  .packs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .pack{
+    background:linear-gradient(160deg, var(--card), #0f1626);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; position:relative; overflow:hidden;
+  }
+  .pack .tag{
+    position:absolute; top:18px; right:18px;
+    background:rgba(52,211,153,.15); color:var(--accent);
+    font-size:.75rem; font-weight:700; padding:4px 10px; border-radius:999px;
+    border:1px solid rgba(52,211,153,.3);
+  }
+  .pack h3{font-size:1.15rem; margin-bottom:6px}
+  .pack .desc{color:var(--muted); font-size:.9rem; margin-bottom:18px; min-height:44px}
+  .pack .big-price{font-family:'Space Grotesk',sans-serif; font-size:2rem; font-weight:700}
+  .pack .big-price small{font-size:.85rem; color:var(--muted); font-weight:500}
+  .pack .desc{min-height:0}
+  .pack-note{color:var(--muted); font-size:.88rem; margin-top:22px}
+
+  /* ---------- PORTFOLIO ---------- */
+  .project-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .project-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:.25s}
+  .project-card:hover{transform:translateY(-4px); border-color:rgba(34,211,238,.4)}
+  .project-preview{width:100%; aspect-ratio:16/10; display:block; background:#10182a}
+  .project-content{padding:24px}
+  .project-label{display:inline-block; padding:4px 10px; margin-bottom:12px; border:1px solid rgba(167,139,250,.35); border-radius:999px; color:#c4b5fd; font-size:.75rem; font-weight:700}
+  .project-content h3{font-family:'Space Grotesk',sans-serif; font-size:1.2rem; margin-bottom:8px}
+  .project-content p{color:var(--muted); font-size:.9rem; margin-bottom:10px}
+  .project-type{color:var(--brand); font-size:.83rem; font-weight:600; margin-bottom:18px}
+  .project-link{padding:9px 15px; font-size:.88rem}
+  .project-note{color:var(--muted); text-align:center; font-size:.85rem; margin-top:24px}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:850px; margin-inline:auto; display:grid; gap:12px}
+  .faq-item{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .faq-question{width:100%; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 22px; background:none; border:0; color:var(--text); text-align:left; font:600 1rem 'Inter',sans-serif; cursor:pointer}
+  .faq-question::after{content:"+"; color:var(--brand); font-size:1.4rem; line-height:1}
+  .faq-question[aria-expanded="true"]::after{content:"−"}
+  .faq-answer{padding:0 22px 20px; color:var(--muted); font-size:.94rem}
+  .faq-answer[hidden]{display:none}
+
+  /* ---------- CTA BANNER ---------- */
+  .cta-banner{
+    background:linear-gradient(135deg, rgba(34,211,238,.14), rgba(167,139,250,.14));
+    border:1px solid rgba(34,211,238,.3); border-radius:var(--radius);
+    padding:50px 40px; text-align:center;
+    box-shadow:0 20px 60px rgba(34,211,238,.1);
+  }
+  .cta-banner h2{font-family:'Space Grotesk',sans-serif; font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:12px}
+  .cta-banner p{color:var(--muted); max-width:600px; margin:0 auto 28px}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:50px 0 30px; color:var(--muted); font-size:.9rem}
+  .footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:36px}
+  .footer-grid h4{color:var(--text); font-size:.95rem; margin-bottom:14px}
+  .footer-grid a{display:block; margin-bottom:8px; transition:.2s}
+  .footer-grid a:hover{color:var(--brand)}
+  .footer-bottom{border-top:1px solid var(--line); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:linear-gradient(135deg,#25d366,#128c7e);
+    display:grid; place-items:center; color:#fff; font-size:1.6rem;
+    box-shadow:0 10px 30px rgba(37,211,102,.4);
+    transition:.3s;
+  }
+  .wa-float:hover{transform:scale(1.1)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 960px){
+    .hero-grid{grid-template-columns:1fr; gap:40px}
+    .services-grid, .pricing-grid, .packs-grid, .web-pricing-grid, .project-grid{grid-template-columns:repeat(2,1fr)}
+    .service-featured{grid-column:span 2}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 640px){
+    .nav-links{
+      display:none; position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; background:var(--bg-soft); padding:20px;
+      border-bottom:1px solid var(--line); gap:16px;
+    }
+    .nav-links.open{display:flex}
+    .menu-toggle{display:block}
+    .services-grid, .pricing-grid, .packs-grid, .web-pricing-grid, .project-grid{grid-template-columns:1fr}
+    .service-featured{grid-column:auto}
+    .feature-list{grid-template-columns:1fr}
+    .hero{padding:60px 0 40px}
+    .footer-grid{grid-template-columns:1fr}
+    .cta-banner{padding:36px 22px}
+    .wa-float{right:16px; bottom:16px; width:54px; height:54px}
+    .price-list li{gap:16px}
+    .pricing-group + .pricing-group{margin-top:46px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container">
+    <nav>
+      <a href="#inicio" class="logo" aria-label="TechSoluciones, inicio">
+        <span class="logo-mark">TS</span>
+        TechSoluciones
+      </a>
+      <div class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Mis proyectos</a>
+        <a href="#precios">Precios</a>
+        <a href="#packs">Packs</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto" class="btn btn-primary">Pedir presupuesto</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<main id="contenido">
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> Diseño web y soporte informático</span>
+      <h1>Tu próximo proyecto digital, <span>bien hecho y sin complicaciones</span></h1>
+      <p>Diseño y desarrollo web, montaje y reparación de ordenadores, móviles, redes y asistencia técnica para particulares, autónomos y pequeños negocios.</p>
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Solicitar presupuesto →</a>
+        <a href="#precios" class="btn btn-ghost">Consultar tarifas</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-title">Tarifas destacadas</div>
+      <div class="hc-item"><span>Landing page</span><b>desde 80 €</b></div>
+      <div class="hc-item"><span>Web básica (1-3 secciones)</span><b>100 €</b></div>
+      <div class="hc-item"><span>Tienda online básica</span><b>350 €</b></div>
+      <div class="hc-item"><span>Montaje PC gaming</span><b>60-90 €</b></div>
+      <div class="hc-item"><span>Limpieza portátil</span><b>30-45 €</b></div>
+      <a class="hc-link" href="#precios">Ver todas las tarifas →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Servicios</span>
+      <h2>Diseño web y soluciones informáticas</h2>
+      <p>Una presencia online cuidada y soporte para tus equipos, redes y dispositivos. Cuéntame qué necesitas y solicita un presupuesto.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service service-featured">
+        <div class="service-icon" aria-hidden="true">🌐</div>
+        <h3>Diseño y desarrollo web</h3>
+        <p>Webs y tiendas online diseñadas para presentar tu negocio con claridad y funcionar bien en cualquier pantalla.</p>
+        <ul class="feature-list">
+          <li>Diseño personalizado</li>
+          <li>Móviles y tablets</li>
+          <li>Optimización de velocidad</li>
+          <li>SEO básico</li>
+          <li>Formularios de contacto</li>
+          <li>Publicación de la página web</li>
+        </ul>
+        <div class="price">Proyectos web desde 80 €</div>
+        <div class="service-actions">
+          <a href="#precios" class="btn btn-ghost">Ver modalidades</a>
+          <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
+        </div>
+      </article>
+
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">🖥️</div>
+        <h3>Montaje y reparación de PC</h3>
+        <p>Montaje completo, gaming, limpieza, cambio de pasta térmica y componentes.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">⚙️</div>
+        <h3>Software y Windows</h3>
+        <p>Instalación de Windows, formateo, eliminación de malware y configuración de software.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">📱</div>
+        <h3>Móviles y transferencias</h3>
+        <p>Paso de datos entre móviles, copias de seguridad y organización de archivos.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">📶</div>
+        <h3>Redes y conectividad</h3>
+        <p>Configuración de router y WiFi, repetidores, impresoras en red y conectividad doméstica.</p>
+      </article>
+
+      <article class="service">
+        <div class="service-icon" aria-hidden="true">🛠️</div>
+        <h3>Asistencia técnica</h3>
+        <p>Asistencia remota o presencial para resolver incidencias y configurar tus dispositivos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section id="proyectos">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Portfolio</span>
+      <h2>Mis proyectos</h2>
+      <p>Ejemplos visuales de demostración para mostrar distintos estilos y tipos de web. No representan clientes ni trabajos publicados.</p>
+    </div>
+    <div class="project-grid">
+      <article class="project-card">
+        <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoOneTitle" xmlns="http://www.w3.org/2000/svg">
+          <title id="demoOneTitle">Vista ilustrativa de una web corporativa de demostración</title>
+          <defs><linearGradient id="demoOne" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12344a"/><stop offset="1" stop-color="#222044"/></linearGradient></defs>
+          <rect width="640" height="400" fill="url(#demoOne)"/><rect x="34" y="28" width="572" height="344" rx="14" fill="#101827" stroke="#40516b"/>
+          <circle cx="55" cy="48" r="5" fill="#fb7185"/><circle cx="73" cy="48" r="5" fill="#fbbf24"/><circle cx="91" cy="48" r="5" fill="#34d399"/>
+          <rect x="58" y="82" width="210" height="14" rx="7" fill="#22d3ee"/><rect x="58" y="118" width="255" height="25" rx="5" fill="#e5e7eb"/><rect x="58" y="154" width="185" height="10" rx="5" fill="#718096"/><rect x="58" y="173" width="202" height="10" rx="5" fill="#718096"/><rect x="58" y="211" width="104" height="32" rx="16" fill="#a78bfa"/>
+          <rect x="361" y="105" width="198" height="155" rx="12" fill="#17283c"/><circle cx="460" cy="159" r="34" fill="#22d3ee" opacity=".8"/><rect x="390" y="211" width="138" height="9" rx="4" fill="#91a4ba"/><rect x="390" y="229" width="104" height="8" rx="4" fill="#64748b"/>
+          <rect x="58" y="292" width="150" height="48" rx="8" fill="#17283c"/><rect x="228" y="292" width="150" height="48" rx="8" fill="#17283c"/><rect x="398" y="292" width="150" height="48" rx="8" fill="#17283c"/>
+        </svg>
+        <div class="project-content">
+          <span class="project-label">Proyecto de demostración</span>
+          <h3>Estudio Norte</h3>
+          <p>Concepto de página para presentar servicios, equipo y vías de contacto de un negocio.</p>
+          <div class="project-type">Tipo: web corporativa</div>
+          <button class="btn btn-ghost project-link" type="button" data-project-url="" aria-live="polite">Ver proyecto</button>
+        </div>
+      </article>
+      <article class="project-card">
+        <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoTwoTitle" xmlns="http://www.w3.org/2000/svg">
+          <title id="demoTwoTitle">Vista ilustrativa de una tienda online de demostración</title>
+          <defs><linearGradient id="demoTwo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#163b3b"/><stop offset="1" stop-color="#252046"/></linearGradient></defs>
+          <rect width="640" height="400" fill="url(#demoTwo)"/><rect x="34" y="28" width="572" height="344" rx="14" fill="#101827" stroke="#40516b"/>
+          <circle cx="55" cy="48" r="5" fill="#fb7185"/><circle cx="73" cy="48" r="5" fill="#fbbf24"/><circle cx="91" cy="48" r="5" fill="#34d399"/>
+          <rect x="58" y="80" width="160" height="13" rx="6" fill="#34d399"/><rect x="58" y="108" width="260" height="18" rx="5" fill="#e5e7eb"/><rect x="451" y="78" width="100" height="28" rx="14" fill="#25364b"/>
+          <rect x="58" y="152" width="154" height="174" rx="9" fill="#1b2b3c"/><rect x="243" y="152" width="154" height="174" rx="9" fill="#1b2b3c"/><rect x="428" y="152" width="154" height="174" rx="9" fill="#1b2b3c"/>
+          <rect x="73" y="168" width="124" height="91" rx="6" fill="#27595a"/><circle cx="135" cy="212" r="27" fill="#6ee7b7"/><rect x="74" y="274" width="90" height="8" rx="4" fill="#cbd5e1"/><rect x="74" y="292" width="54" height="8" rx="4" fill="#34d399"/>
+          <rect x="258" y="168" width="124" height="91" rx="6" fill="#403564"/><rect x="289" y="185" width="62" height="58" rx="22" fill="#a78bfa"/><rect x="259" y="274" width="90" height="8" rx="4" fill="#cbd5e1"/><rect x="259" y="292" width="54" height="8" rx="4" fill="#34d399"/>
+          <rect x="443" y="168" width="124" height="91" rx="6" fill="#594a34"/><circle cx="505" cy="213" r="28" fill="#fbbf24"/><rect x="444" y="274" width="90" height="8" rx="4" fill="#cbd5e1"/><rect x="444" y="292" width="54" height="8" rx="4" fill="#34d399"/>
+        </svg>
+        <div class="project-content">
+          <span class="project-label">Proyecto de demostración</span>
+          <h3>Mercado Claro</h3>
+          <p>Concepto de catálogo digital con fichas de producto y una presentación sencilla.</p>
+          <div class="project-type">Tipo: tienda online</div>
+          <button class="btn btn-ghost project-link" type="button" data-project-url="" aria-live="polite">Ver proyecto</button>
+        </div>
+      </article>
+      <article class="project-card">
+        <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoThreeTitle" xmlns="http://www.w3.org/2000/svg">
+          <title id="demoThreeTitle">Vista ilustrativa de una landing page de demostración</title>
+          <defs><linearGradient id="demoThree" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#302653"/><stop offset="1" stop-color="#12364a"/></linearGradient></defs>
+          <rect width="640" height="400" fill="url(#demoThree)"/><rect x="34" y="28" width="572" height="344" rx="14" fill="#101827" stroke="#40516b"/>
+          <circle cx="55" cy="48" r="5" fill="#fb7185"/><circle cx="73" cy="48" r="5" fill="#fbbf24"/><circle cx="91" cy="48" r="5" fill="#34d399"/>
+          <rect x="58" y="80" width="178" height="12" rx="6" fill="#a78bfa"/><rect x="58" y="116" width="275" height="24" rx="5" fill="#e5e7eb"/><rect x="58" y="153" width="222" height="10" rx="5" fill="#718096"/><rect x="58" y="173" width="196" height="10" rx="5" fill="#718096"/>
+          <rect x="58" y="211" width="128" height="36" rx="18" fill="#22d3ee"/><rect x="208" y="211" width="112" height="36" rx="18" fill="#25364b" stroke="#56647a"/>
+          <rect x="387" y="95" width="164" height="164" rx="82" fill="#202c46"/><circle cx="469" cy="177" r="55" fill="#a78bfa" opacity=".85"/><circle cx="497" cy="155" r="22" fill="#22d3ee" opacity=".85"/>
+          <rect x="58" y="290" width="493" height="1" fill="#334155"/><rect x="76" y="310" width="130" height="37" rx="7" fill="#1b2b3c"/><rect x="254" y="310" width="130" height="37" rx="7" fill="#1b2b3c"/><rect x="432" y="310" width="100" height="37" rx="7" fill="#1b2b3c"/>
+        </svg>
+        <div class="project-content">
+          <span class="project-label">Proyecto de demostración</span>
+          <h3>Impulso Digital</h3>
+          <p>Concepto de página de aterrizaje con propuesta de valor y llamada a la acción.</p>
+          <div class="project-type">Tipo: landing page</div>
+          <button class="btn btn-ghost project-link" type="button" data-project-url="" aria-live="polite">Ver proyecto</button>
+        </div>
+      </article>
+    </div>
+    <p class="project-note">Las imágenes son ilustraciones de muestra. Los enlaces a proyectos reales se añadirán cuando estén disponibles.</p>
+  </div>
+</section>
+
+<!-- ===== PRECIOS ===== -->
+<section id="precios" class="pricing-wrap">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Tarifas</span>
+      <h2>Tarifas claras para cada necesidad</h2>
+      <p>El precio acordado se confirma antes de empezar. Las funcionalidades adicionales se presupuestan aparte.</p>
+    </div>
+
+    <div class="pricing-group">
+      <h3 class="pricing-group-title">Diseño y desarrollo web</h3>
+      <p class="pricing-group-intro">Elige el formato que mejor encaja con tu proyecto.</p>
+      <div class="web-pricing-grid">
+        <article class="price-card web-price-card">
+          <h3>Landing page</h3><div class="price-amount">Desde 80 €</div>
+          <p>Una página enfocada en presentar una oferta, servicio o campaña e invitar a contactar.</p>
+          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
+        </article>
+        <article class="price-card web-price-card featured">
+          <h3>Web básica</h3><p class="sub">1-3 secciones</p><div class="price-amount">100 €</div>
+          <p>Una presencia online esencial con secciones informativas y diseño adaptable.</p>
+          <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
+        </article>
+        <article class="price-card web-price-card">
+          <h3>Web corporativa</h3><p class="sub">4-6 secciones</p><div class="price-amount">200 €</div>
+          <p>Más espacio para presentar el negocio, sus servicios y la información de contacto.</p>
+          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
+        </article>
+        <article class="price-card web-price-card">
+          <h3>Web avanzada</h3><div class="price-amount">Desde 350 €</div>
+          <p>Para proyectos con mayor alcance o necesidades específicas que se valoran previamente.</p>
+          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
+        </article>
+        <article class="price-card web-price-card featured">
+          <h3>Tienda online básica</h3><div class="price-amount">350 €</div>
+          <p>Una tienda online inicial con catálogo y estructura preparada para presentar productos.</p>
+          <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
+        </article>
+        <article class="price-card web-price-card">
+          <h3>Tienda online completa</h3><div class="price-amount">Desde 550 €</div>
+          <p>Una tienda con mayor alcance; las necesidades y funcionalidades se concretan en el presupuesto.</p>
+          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
+        </article>
+      </div>
+      <p class="pack-note">Los importes no incluyen dominio, hosting, licencias ni servicios externos. Cualquier funcionalidad adicional se presupuesta aparte.</p>
+    </div>
+
+    <div class="pricing-group">
+      <h3 class="pricing-group-title">Servicios informáticos</h3>
+      <p class="pricing-group-intro">Tarifas de hardware, software y asistencia.</p>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3>Hardware</h3>
+          <p class="sub">Montaje y mantenimiento</p>
+          <ul class="price-list">
+            <li><span>Montaje PC completo</span><span>40-60 €</span></li>
+            <li><span>Montaje PC gaming</span><span>60-90 €</span></li>
+            <li><span>Limpieza sobremesa</span><span>25-35 €</span></li>
+            <li><span>Limpieza portátil</span><span>30-45 €</span></li>
+            <li><span>Cambio de pasta térmica</span><span>20-30 €</span></li>
+            <li><span>Instalación SSD</span><span>15-25 €</span></li>
+          </ul>
+        </article>
+        <article class="price-card">
+          <h3>Software y soporte</h3>
+          <p class="sub">Windows, redes y asistencia</p>
+          <ul class="price-list">
+            <li><span>Instalación Windows</span><span>30-40 €</span></li>
+            <li><span>Formateo + Windows</span><span>35-50 €</span></li>
+            <li><span>Eliminación de malware</span><span>25-45 €</span></li>
+            <li><span>Configuración router</span><span>20-30 €</span></li>
+            <li><span>Asistencia remota (1 hora)</span><span>25 €</span></li>
+            <li><span>Asistencia presencial (1 hora)</span><span>30 €</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PACKS ===== -->
+<section id="packs">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Packs</span>
+      <h2>Packs informáticos</h2>
+      <p>Opciones para tareas frecuentes. El alcance concreto se confirma contigo antes de realizar el trabajo.</p>
+    </div>
+
+    <div class="packs-grid">
+      <div class="pack">
+        <span class="tag">Popular</span>
+        <h3>Puesta a punto</h3>
+        <p class="desc">Revisión básica del sistema, limpieza de software y ajustes de rendimiento. No incluye reparación de hardware.</p>
+        <div class="big-price">35 €</div>
+      </div>
+      <div class="pack">
+        <h3>PC a punto</h3>
+        <p class="desc">Limpieza interna del equipo de sobremesa y optimización del sistema. Piezas y reparaciones aparte.</p>
+        <div class="big-price">55 €</div>
+      </div>
+      <div class="pack">
+        <h3>PC nuevo</h3>
+        <p class="desc">Montaje de un PC nuevo e instalación y configuración inicial de Windows.</p>
+        <div class="big-price">70 €</div>
+      </div>
+      <div class="pack">
+        <h3>Cambio de ordenador</h3>
+        <p class="desc">Ayuda para pasar archivos seleccionados y dejar configurado el nuevo ordenador.</p>
+        <div class="big-price">40 €</div>
+      </div>
+      <div class="pack">
+        <h3>Móvil nuevo</h3>
+        <p class="desc">Transferencia de datos compatibles y configuración inicial del nuevo móvil.</p>
+        <div class="big-price">35 €</div>
+      </div>
+      <div class="pack">
+        <h3>Mantenimiento mensual</h3>
+        <p class="desc">Revisión y asistencia básica mensual; tareas y alcance acordados previamente.</p>
+        <div class="big-price">35 €<small>/mes</small></div>
+      </div>
+    </div>
+    <p class="pack-note">Licencias, componentes, piezas y servicios externos no indicados se presupuestan aparte.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Preguntas frecuentes</span>
+      <h2>Resolvemos tus dudas</h2>
+      <p>Si tu caso necesita una valoración concreta, cuéntame los detalles y lo revisamos.</p>
+    </div>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer1">¿Cuánto tiempo se tarda en crear una página web?</button></h3>
+        <div class="faq-answer" id="faqAnswer1" hidden><p>Depende del tamaño, las funcionalidades y del material disponible. Tras definir el alcance y recibir los contenidos, se puede concretar un plazo para el proyecto.</p></div>
+      </article>
+      <article class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer2">¿El dominio y el hosting están incluidos?</button></h3>
+        <div class="faq-answer" id="faqAnswer2" hidden><p>No están incluidos en las tarifas indicadas. El dominio, el hosting y otros servicios externos se contratan y presupuestan aparte.</p></div>
+      </article>
+      <article class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer3">¿Las páginas web se adaptan a móviles?</button></h3>
+        <div class="faq-answer" id="faqAnswer3" hidden><p>Sí. La adaptación a móviles y tablets forma parte del enfoque de diseño de las páginas web.</p></div>
+      </article>
+      <article class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer4">¿Puedo solicitar modificaciones?</button></h3>
+        <div class="faq-answer" id="faqAnswer4" hidden><p>Podemos revisar los cambios que necesites. Las modificaciones y el trabajo adicional se valoran según el alcance antes de realizarlos.</p></div>
+      </article>
+      <article class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer5">¿Ofreces mantenimiento web?</button></h3>
+        <div class="faq-answer" id="faqAnswer5" hidden><p>El mantenimiento web no está detallado en las tarifas publicadas. Puedes consultar las necesidades de tu sitio para valorar el alcance y el presupuesto.</p></div>
+      </article>
+      <article class="faq-item">
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer6">¿Puedo añadir contenido a mi web posteriormente?</button></h3>
+        <div class="faq-answer" id="faqAnswer6" hidden><p>Sí, se pueden valorar nuevas secciones o contenidos cuando los necesites. El trabajo adicional se presupuesta aparte según lo que quieras añadir.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section id="contacto">
+  <div class="container">
+    <div class="cta-banner">
+      <h2>¿Hablamos de tu proyecto?</h2>
+      <p>Cuéntame qué necesitas y revisaremos el alcance para preparar un presupuesto claro, sin compromiso.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a href="https://wa.me/34XXXXXXXXX" class="btn btn-primary" target="_blank" rel="noopener noreferrer">💬 Solicitar presupuesto por WhatsApp</a>
+        <a href="mailto:hola@tudominio.com?subject=Solicitud%20de%20presupuesto%20-%20TechSoluciones" class="btn btn-ghost">✉️ Solicitar presupuesto por email</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:14px">
+          <span class="logo-mark">TS</span> TechSoluciones
+        </div>
+        <p>Técnico informático freelance. Soluciones completas para particulares, autónomos y pequeños negocios.</p>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <a href="#servicios">Diseño web</a>
+        <a href="#servicios">Reparación PC</a>
+        <a href="#servicios">Redes</a>
+        <a href="#servicios">Soporte técnico</a>
+        <a href="#proyectos">Mis proyectos</a>
+        <a href="#precios">Tarifas</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="mailto:hola@tudominio.com">hola@tudominio.com</a>
+        <span>Zona: España</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="currentYear">2026</span> TechSoluciones. Todos los derechos reservados.</span>
+      <span>Hecho con cariño y mucho café ☕</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/34XXXXXXXXX" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Solicitar presupuesto por WhatsApp">💬</a>
+
+<script>
+  // Menú móvil
+  const toggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  const closeMenu = () => {
+    navLinks.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Abrir menú');
+  };
+  toggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+  });
+
+  // Cerrar menú al pulsar un enlace
+  navLinks.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', closeMenu)
+  );
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+
+  // FAQ accesible; solo una respuesta abierta a la vez.
+  document.querySelectorAll('.faq-question').forEach(button => {
+    button.addEventListener('click', () => {
+      const isExpanded = button.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.setAttribute('aria-expanded', 'false');
+        document.getElementById(question.getAttribute('aria-controls')).hidden = true;
+      });
+      if (!isExpanded) {
+        button.setAttribute('aria-expanded', 'true');
+        document.getElementById(button.getAttribute('aria-controls')).hidden = false;
+      }
+    });
+  });
+
+  // Los botones de muestra pueden enlazarse a una URL real cuando esté publicada.
+  document.querySelectorAll('[data-project-url]').forEach(button => {
+    button.addEventListener('click', () => {
+      const projectUrl = button.dataset.projectUrl;
+      if (projectUrl) {
+        window.open(projectUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      button.textContent = 'Enlace no disponible';
+      window.setTimeout(() => { button.textContent = 'Ver proyecto'; }, 2400);
+    });
+  });
+
+  document.getElementById('currentYear').textContent = String(new Date().getFullYear());
+
+  // Animación de aparición suave
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.service, .price-card, .pack, .project-card, .faq-item, .cta-banner').forEach(element => {
+      element.style.opacity = '0';
+      element.style.transform = 'translateY(24px)';
+      element.style.transition = 'opacity .6s ease, transform .6s ease';
+      observer.observe(element);
+    });
+  }
+</script>
+</body>
+</html>
