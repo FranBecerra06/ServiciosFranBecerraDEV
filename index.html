@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b0f1a" />
-<title>TechSoluciones | Diseño web y soporte informático</title>
-<meta name="description" content="Diseño y desarrollo web, montaje y reparación de ordenadores, redes y asistencia técnica. Consulta tarifas transparentes y solicita presupuesto para tu proyecto." />
+<title>TechSoluciones | Tiendas online básicas desde 350 €</title>
+<meta name="description" content="Tienda online básica desde 350 €. Mantenimiento web por 10 €/mes con corrección de errores y cambios solicitados incluidos." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="TechSoluciones | Diseño web y soporte informático" />
-<meta property="og:description" content="Diseño web y soluciones informáticas para particulares, autónomos y pequeños negocios. Consulta tarifas y solicita presupuesto." />
+<meta property="og:title" content="TechSoluciones | Tiendas online básicas desde 350 €" />
+<meta property="og:description" content="Tienda online básica desde 350 € y mantenimiento web por 10 €/mes, con errores y cambios solicitados incluidos." />
 
 <!-- Fuentes -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -140,7 +140,7 @@
   .section-head p{color:var(--muted)}
 
   /* ---------- SERVICIOS ---------- */
-  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .services-grid{display:grid; grid-template-columns:minmax(0,900px); justify-content:center; gap:22px}
   .service{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     padding:28px; transition:.3s; position:relative; overflow:hidden;
@@ -155,7 +155,7 @@
   .service h3{font-size:1.15rem; margin-bottom:8px}
   .service p{color:var(--muted); font-size:.92rem; margin-bottom:14px}
   .service .price{font-weight:700; color:var(--accent); font-size:.95rem}
-  .service-featured{grid-column:span 2; border-color:rgba(34,211,238,.35); background:linear-gradient(145deg,rgba(34,211,238,.09),var(--card) 55%,rgba(167,139,250,.08))}
+  .service-featured{grid-column:auto; border-color:rgba(34,211,238,.35); background:linear-gradient(145deg,rgba(34,211,238,.09),var(--card) 55%,rgba(167,139,250,.08))}
   .feature-list{list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 18px; margin:18px 0 22px; color:var(--muted); font-size:.9rem}
   .feature-list li::before{content:"✓"; color:var(--brand); font-weight:800; margin-right:9px}
   .service-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
@@ -166,7 +166,7 @@
   .pricing-group + .pricing-group{margin-top:62px}
   .pricing-group-title{font-family:'Space Grotesk',sans-serif; font-size:1.55rem; margin-bottom:8px}
   .pricing-group-intro{color:var(--muted); margin-bottom:24px}
-  .web-pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .web-pricing-grid{display:grid; grid-template-columns:minmax(0,620px); justify-content:center; gap:18px}
   .price-card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     padding:30px; transition:.3s;
@@ -188,7 +188,7 @@
   .web-price-card.featured .price-amount{color:var(--accent)}
 
   /* ---------- PACKS ---------- */
-  .packs-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .packs-grid{display:grid; grid-template-columns:minmax(0,850px); justify-content:center; gap:22px}
   .pack{
     background:linear-gradient(160deg, var(--card), #0f1626);
     border:1px solid var(--line); border-radius:var(--radius);
@@ -208,7 +208,7 @@
   .pack-note{color:var(--muted); font-size:.88rem; margin-top:22px}
 
   /* ---------- PORTFOLIO ---------- */
-  .project-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .project-grid{display:grid; grid-template-columns:minmax(0,700px); justify-content:center; gap:22px}
   .project-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:.25s}
   .project-card:hover{transform:translateY(-4px); border-color:rgba(34,211,238,.4)}
   .project-preview{width:100%; aspect-ratio:16/10; display:block; background:#10182a}
@@ -261,8 +261,8 @@
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 960px){
     .hero-grid{grid-template-columns:1fr; gap:40px}
-    .services-grid, .pricing-grid, .packs-grid, .web-pricing-grid, .project-grid{grid-template-columns:repeat(2,1fr)}
-    .service-featured{grid-column:span 2}
+    .pricing-grid{grid-template-columns:repeat(2,1fr)}
+    .service-featured{grid-column:auto}
     .footer-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width: 640px){
@@ -301,10 +301,10 @@
         TechSoluciones
       </a>
       <div class="nav-links" id="navLinks" aria-label="Navegación principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#proyectos">Mis proyectos</a>
-        <a href="#precios">Precios</a>
-        <a href="#packs">Packs</a>
+        <a href="#servicios">La tienda</a>
+        <a href="#proyectos">Ejemplo visual</a>
+        <a href="#packs">Mantenimiento</a>
+        <a href="#precios">Precio</a>
         <a href="#faq">FAQ</a>
         <a href="#contacto" class="btn btn-primary">Pedir presupuesto</a>
       </div>
@@ -318,23 +318,21 @@
 <section class="hero" id="inicio">
   <div class="container hero-grid">
     <div>
-      <span class="badge"><span class="dot"></span> Diseño web y soporte informático</span>
-      <h1>Tu próximo proyecto digital, <span>bien hecho y sin complicaciones</span></h1>
-      <p>Diseño y desarrollo web, montaje y reparación de ordenadores, móviles, redes y asistencia técnica para particulares, autónomos y pequeños negocios.</p>
+      <span class="badge"><span class="dot"></span> Tiendas online sencillas y funcionales</span>
+      <h1>Tu tienda online, <span>lista para empezar a vender</span></h1>
+      <p>Creo tiendas online básicas desde 350 €, con un mantenimiento mensual fijo para corregir errores y añadir los cambios que necesites.</p>
       <div class="hero-cta">
         <a href="#contacto" class="btn btn-primary">Solicitar presupuesto →</a>
-        <a href="#precios" class="btn btn-ghost">Consultar tarifas</a>
+        <a href="#precios" class="btn btn-ghost">Ver precio</a>
       </div>
     </div>
 
     <div class="hero-card">
-      <div class="hc-title">Tarifas destacadas</div>
-      <div class="hc-item"><span>Landing page</span><b>desde 80 €</b></div>
-      <div class="hc-item"><span>Web básica (1-3 secciones)</span><b>100 €</b></div>
-      <div class="hc-item"><span>Tienda online básica</span><b>350 €</b></div>
-      <div class="hc-item"><span>Montaje PC gaming</span><b>60-90 €</b></div>
-      <div class="hc-item"><span>Limpieza portátil</span><b>30-45 €</b></div>
-      <a class="hc-link" href="#precios">Ver todas las tarifas →</a>
+      <div class="hc-title">Una oferta sencilla</div>
+      <div class="hc-item"><span>Tienda online básica</span><b>desde 350 €</b></div>
+      <div class="hc-item"><span>Mantenimiento web</span><b>10 €/mes</b></div>
+      <p class="hc-note">Corrección de errores y cambios solicitados incluidos en la cuota mensual, sin cargos adicionales.</p>
+      <a class="hc-link" href="#precios">Ver detalle de precios →</a>
     </div>
   </div>
 </section>
@@ -344,90 +342,42 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker">Servicios</span>
-      <h2>Diseño web y soluciones informáticas</h2>
-      <p>Una presencia online cuidada y soporte para tus equipos, redes y dispositivos. Cuéntame qué necesitas y solicita un presupuesto.</p>
+      <h2>Una tienda online básica, sin complicaciones</h2>
+      <p>Una solución clara para mostrar tus productos y empezar a recibir pedidos online.</p>
     </div>
 
     <div class="services-grid">
       <article class="service service-featured">
         <div class="service-icon" aria-hidden="true">🌐</div>
-        <h3>Diseño y desarrollo web</h3>
-        <p>Webs y tiendas online diseñadas para presentar tu negocio con claridad y funcionar bien en cualquier pantalla.</p>
+        <h3>Tienda online básica</h3>
+        <p>Una tienda sencilla, adaptable a móviles y tablets, con una estructura clara para presentar tus productos y gestionar pedidos.</p>
         <ul class="feature-list">
-          <li>Diseño personalizado</li>
-          <li>Móviles y tablets</li>
-          <li>Optimización de velocidad</li>
-          <li>SEO básico</li>
-          <li>Formularios de contacto</li>
-          <li>Publicación de la página web</li>
+          <li>Diseño adaptado a tu negocio</li>
+          <li>Catálogo y fichas de producto</li>
+          <li>Diseño para móviles y tablets</li>
+          <li>Estructura básica para gestionar pedidos</li>
+          <li>Publicación de la tienda</li>
+          <li>Mantenimiento mensual fijo: 10 €/mes</li>
         </ul>
-        <div class="price">Proyectos web desde 80 €</div>
+        <div class="price">Desde 350 € + 10 €/mes de mantenimiento</div>
         <div class="service-actions">
-          <a href="#precios" class="btn btn-ghost">Ver modalidades</a>
+          <a href="#packs" class="btn btn-ghost">Qué incluye el mantenimiento</a>
           <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
         </div>
-      </article>
-
-      <article class="service">
-        <div class="service-icon" aria-hidden="true">🖥️</div>
-        <h3>Montaje y reparación de PC</h3>
-        <p>Montaje completo, gaming, limpieza, cambio de pasta térmica y componentes.</p>
-      </article>
-
-      <article class="service">
-        <div class="service-icon" aria-hidden="true">⚙️</div>
-        <h3>Software y Windows</h3>
-        <p>Instalación de Windows, formateo, eliminación de malware y configuración de software.</p>
-      </article>
-
-      <article class="service">
-        <div class="service-icon" aria-hidden="true">📱</div>
-        <h3>Móviles y transferencias</h3>
-        <p>Paso de datos entre móviles, copias de seguridad y organización de archivos.</p>
-      </article>
-
-      <article class="service">
-        <div class="service-icon" aria-hidden="true">📶</div>
-        <h3>Redes y conectividad</h3>
-        <p>Configuración de router y WiFi, repetidores, impresoras en red y conectividad doméstica.</p>
-      </article>
-
-      <article class="service">
-        <div class="service-icon" aria-hidden="true">🛠️</div>
-        <h3>Asistencia técnica</h3>
-        <p>Asistencia remota o presencial para resolver incidencias y configurar tus dispositivos.</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===== PORTFOLIO ===== -->
+<!-- ===== EJEMPLO DE TIENDA ===== -->
 <section id="proyectos">
   <div class="container">
     <div class="section-head">
-      <span class="kicker">Portfolio</span>
-      <h2>Mis proyectos</h2>
-      <p>Ejemplos visuales de demostración para mostrar distintos estilos y tipos de web. No representan clientes ni trabajos publicados.</p>
+      <span class="kicker">Ejemplo visual</span>
+      <h2>Una idea de cómo puede verse tu tienda</h2>
+      <p>Esta ilustración es solo una muestra visual de una tienda online básica; no representa un proyecto publicado.</p>
     </div>
     <div class="project-grid">
-      <article class="project-card">
-        <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoOneTitle" xmlns="http://www.w3.org/2000/svg">
-          <title id="demoOneTitle">Vista ilustrativa de una web corporativa de demostración</title>
-          <defs><linearGradient id="demoOne" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12344a"/><stop offset="1" stop-color="#222044"/></linearGradient></defs>
-          <rect width="640" height="400" fill="url(#demoOne)"/><rect x="34" y="28" width="572" height="344" rx="14" fill="#101827" stroke="#40516b"/>
-          <circle cx="55" cy="48" r="5" fill="#fb7185"/><circle cx="73" cy="48" r="5" fill="#fbbf24"/><circle cx="91" cy="48" r="5" fill="#34d399"/>
-          <rect x="58" y="82" width="210" height="14" rx="7" fill="#22d3ee"/><rect x="58" y="118" width="255" height="25" rx="5" fill="#e5e7eb"/><rect x="58" y="154" width="185" height="10" rx="5" fill="#718096"/><rect x="58" y="173" width="202" height="10" rx="5" fill="#718096"/><rect x="58" y="211" width="104" height="32" rx="16" fill="#a78bfa"/>
-          <rect x="361" y="105" width="198" height="155" rx="12" fill="#17283c"/><circle cx="460" cy="159" r="34" fill="#22d3ee" opacity=".8"/><rect x="390" y="211" width="138" height="9" rx="4" fill="#91a4ba"/><rect x="390" y="229" width="104" height="8" rx="4" fill="#64748b"/>
-          <rect x="58" y="292" width="150" height="48" rx="8" fill="#17283c"/><rect x="228" y="292" width="150" height="48" rx="8" fill="#17283c"/><rect x="398" y="292" width="150" height="48" rx="8" fill="#17283c"/>
-        </svg>
-        <div class="project-content">
-          <span class="project-label">Proyecto de demostración</span>
-          <h3>Estudio Norte</h3>
-          <p>Concepto de página para presentar servicios, equipo y vías de contacto de un negocio.</p>
-          <div class="project-type">Tipo: web corporativa</div>
-          <button class="btn btn-ghost project-link" type="button" data-project-url="" aria-live="polite">Ver proyecto</button>
-        </div>
-      </article>
       <article class="project-card">
         <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoTwoTitle" xmlns="http://www.w3.org/2000/svg">
           <title id="demoTwoTitle">Vista ilustrativa de una tienda online de demostración</title>
@@ -443,32 +393,12 @@
         <div class="project-content">
           <span class="project-label">Proyecto de demostración</span>
           <h3>Mercado Claro</h3>
-          <p>Concepto de catálogo digital con fichas de producto y una presentación sencilla.</p>
+          <p>Ejemplo visual de un catálogo sencillo con fichas de producto.</p>
           <div class="project-type">Tipo: tienda online</div>
-          <button class="btn btn-ghost project-link" type="button" data-project-url="" aria-live="polite">Ver proyecto</button>
-        </div>
-      </article>
-      <article class="project-card">
-        <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoThreeTitle" xmlns="http://www.w3.org/2000/svg">
-          <title id="demoThreeTitle">Vista ilustrativa de una landing page de demostración</title>
-          <defs><linearGradient id="demoThree" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#302653"/><stop offset="1" stop-color="#12364a"/></linearGradient></defs>
-          <rect width="640" height="400" fill="url(#demoThree)"/><rect x="34" y="28" width="572" height="344" rx="14" fill="#101827" stroke="#40516b"/>
-          <circle cx="55" cy="48" r="5" fill="#fb7185"/><circle cx="73" cy="48" r="5" fill="#fbbf24"/><circle cx="91" cy="48" r="5" fill="#34d399"/>
-          <rect x="58" y="80" width="178" height="12" rx="6" fill="#a78bfa"/><rect x="58" y="116" width="275" height="24" rx="5" fill="#e5e7eb"/><rect x="58" y="153" width="222" height="10" rx="5" fill="#718096"/><rect x="58" y="173" width="196" height="10" rx="5" fill="#718096"/>
-          <rect x="58" y="211" width="128" height="36" rx="18" fill="#22d3ee"/><rect x="208" y="211" width="112" height="36" rx="18" fill="#25364b" stroke="#56647a"/>
-          <rect x="387" y="95" width="164" height="164" rx="82" fill="#202c46"/><circle cx="469" cy="177" r="55" fill="#a78bfa" opacity=".85"/><circle cx="497" cy="155" r="22" fill="#22d3ee" opacity=".85"/>
-          <rect x="58" y="290" width="493" height="1" fill="#334155"/><rect x="76" y="310" width="130" height="37" rx="7" fill="#1b2b3c"/><rect x="254" y="310" width="130" height="37" rx="7" fill="#1b2b3c"/><rect x="432" y="310" width="100" height="37" rx="7" fill="#1b2b3c"/>
-        </svg>
-        <div class="project-content">
-          <span class="project-label">Proyecto de demostración</span>
-          <h3>Impulso Digital</h3>
-          <p>Concepto de página de aterrizaje con propuesta de valor y llamada a la acción.</p>
-          <div class="project-type">Tipo: landing page</div>
-          <button class="btn btn-ghost project-link" type="button" data-project-url="" aria-live="polite">Ver proyecto</button>
+          <a href="#contacto" class="btn btn-ghost project-link">Solicitar una tienda como esta</a>
         </div>
       </article>
     </div>
-    <p class="project-note">Las imágenes son ilustraciones de muestra. Los enlaces a proyectos reales se añadirán cuando estén disponibles.</p>
   </div>
 </section>
 
@@ -477,77 +407,21 @@
   <div class="container">
     <div class="section-head">
       <span class="kicker">Tarifas</span>
-      <h2>Tarifas claras para cada necesidad</h2>
-      <p>El precio acordado se confirma antes de empezar. Las funcionalidades adicionales se presupuestan aparte.</p>
+      <h2>Un precio claro</h2>
+      <p>La tienda online básica cuesta desde 350 €. Todas las webs tienen un mantenimiento fijo de 10 € al mes.</p>
     </div>
 
     <div class="pricing-group">
-      <h3 class="pricing-group-title">Diseño y desarrollo web</h3>
-      <p class="pricing-group-intro">Elige el formato que mejor encaja con tu proyecto.</p>
+      <h3 class="pricing-group-title">Tienda online básica</h3>
+      <p class="pricing-group-intro">Una única opción, con el alcance definido contigo antes de empezar.</p>
       <div class="web-pricing-grid">
-        <article class="price-card web-price-card">
-          <h3>Landing page</h3><div class="price-amount">Desde 80 €</div>
-          <p>Una página enfocada en presentar una oferta, servicio o campaña e invitar a contactar.</p>
-          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
-        </article>
         <article class="price-card web-price-card featured">
-          <h3>Web básica</h3><p class="sub">1-3 secciones</p><div class="price-amount">100 €</div>
-          <p>Una presencia online esencial con secciones informativas y diseño adaptable.</p>
+          <h3>Creación de la tienda</h3><div class="price-amount">Desde 350 €</div>
+          <p>Diseño adaptable, catálogo de productos y estructura básica para empezar a gestionar pedidos.</p>
           <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
         </article>
-        <article class="price-card web-price-card">
-          <h3>Web corporativa</h3><p class="sub">4-6 secciones</p><div class="price-amount">200 €</div>
-          <p>Más espacio para presentar el negocio, sus servicios y la información de contacto.</p>
-          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
-        </article>
-        <article class="price-card web-price-card">
-          <h3>Web avanzada</h3><div class="price-amount">Desde 350 €</div>
-          <p>Para proyectos con mayor alcance o necesidades específicas que se valoran previamente.</p>
-          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
-        </article>
-        <article class="price-card web-price-card featured">
-          <h3>Tienda online básica</h3><div class="price-amount">350 €</div>
-          <p>Una tienda online inicial con catálogo y estructura preparada para presentar productos.</p>
-          <a href="#contacto" class="btn btn-primary">Solicitar presupuesto</a>
-        </article>
-        <article class="price-card web-price-card">
-          <h3>Tienda online completa</h3><div class="price-amount">Desde 550 €</div>
-          <p>Una tienda con mayor alcance; las necesidades y funcionalidades se concretan en el presupuesto.</p>
-          <a href="#contacto" class="btn btn-ghost">Solicitar presupuesto</a>
-        </article>
       </div>
-      <p class="pack-note">Los importes no incluyen dominio, hosting, licencias ni servicios externos. Cualquier funcionalidad adicional se presupuesta aparte.</p>
-    </div>
-
-    <div class="pricing-group">
-      <h3 class="pricing-group-title">Servicios informáticos</h3>
-      <p class="pricing-group-intro">Tarifas de hardware, software y asistencia.</p>
-      <div class="pricing-grid">
-        <article class="price-card">
-          <h3>Hardware</h3>
-          <p class="sub">Montaje y mantenimiento</p>
-          <ul class="price-list">
-            <li><span>Montaje PC completo</span><span>40-60 €</span></li>
-            <li><span>Montaje PC gaming</span><span>60-90 €</span></li>
-            <li><span>Limpieza sobremesa</span><span>25-35 €</span></li>
-            <li><span>Limpieza portátil</span><span>30-45 €</span></li>
-            <li><span>Cambio de pasta térmica</span><span>20-30 €</span></li>
-            <li><span>Instalación SSD</span><span>15-25 €</span></li>
-          </ul>
-        </article>
-        <article class="price-card">
-          <h3>Software y soporte</h3>
-          <p class="sub">Windows, redes y asistencia</p>
-          <ul class="price-list">
-            <li><span>Instalación Windows</span><span>30-40 €</span></li>
-            <li><span>Formateo + Windows</span><span>35-50 €</span></li>
-            <li><span>Eliminación de malware</span><span>25-45 €</span></li>
-            <li><span>Configuración router</span><span>20-30 €</span></li>
-            <li><span>Asistencia remota (1 hora)</span><span>25 €</span></li>
-            <li><span>Asistencia presencial (1 hora)</span><span>30 €</span></li>
-          </ul>
-        </article>
-      </div>
+      <p class="pack-note">El mantenimiento mensual es de 10 € por web. El dominio, el alojamiento y las comisiones de pago, si se necesitan, dependen de proveedores externos y no están incluidos.</p>
     </div>
   </div>
 </section>
@@ -556,45 +430,20 @@
 <section id="packs">
   <div class="container">
     <div class="section-head">
-      <span class="kicker">Packs</span>
-      <h2>Packs informáticos</h2>
-      <p>Opciones para tareas frecuentes. El alcance concreto se confirma contigo antes de realizar el trabajo.</p>
+      <span class="kicker">Mantenimiento web</span>
+      <h2>10 € al mes, sin extras ni subidas</h2>
+      <p>Una cuota mensual fija para todas las webs.</p>
     </div>
 
     <div class="packs-grid">
       <div class="pack">
-        <span class="tag">Popular</span>
-        <h3>Puesta a punto</h3>
-        <p class="desc">Revisión básica del sistema, limpieza de software y ajustes de rendimiento. No incluye reparación de hardware.</p>
-        <div class="big-price">35 €</div>
-      </div>
-      <div class="pack">
-        <h3>PC a punto</h3>
-        <p class="desc">Limpieza interna del equipo de sobremesa y optimización del sistema. Piezas y reparaciones aparte.</p>
-        <div class="big-price">55 €</div>
-      </div>
-      <div class="pack">
-        <h3>PC nuevo</h3>
-        <p class="desc">Montaje de un PC nuevo e instalación y configuración inicial de Windows.</p>
-        <div class="big-price">70 €</div>
-      </div>
-      <div class="pack">
-        <h3>Cambio de ordenador</h3>
-        <p class="desc">Ayuda para pasar archivos seleccionados y dejar configurado el nuevo ordenador.</p>
-        <div class="big-price">40 €</div>
-      </div>
-      <div class="pack">
-        <h3>Móvil nuevo</h3>
-        <p class="desc">Transferencia de datos compatibles y configuración inicial del nuevo móvil.</p>
-        <div class="big-price">35 €</div>
-      </div>
-      <div class="pack">
-        <h3>Mantenimiento mensual</h3>
-        <p class="desc">Revisión y asistencia básica mensual; tareas y alcance acordados previamente.</p>
-        <div class="big-price">35 €<small>/mes</small></div>
+        <span class="tag">Todas las webs</span>
+        <h3>Mantenimiento web</h3>
+        <p class="desc">Incluye corregir errores y añadir los cambios o nuevas cosas que solicites. No se cobran extras por esas peticiones ni se sube la cuota.</p>
+        <div class="big-price">10 €<small>/mes</small></div>
       </div>
     </div>
-    <p class="pack-note">Licencias, componentes, piezas y servicios externos no indicados se presupuestan aparte.</p>
+    <p class="pack-note">La cuota se mantiene en 10 € al mes por web.</p>
   </div>
 </section>
 
@@ -608,28 +457,28 @@
     </div>
     <div class="faq-list">
       <article class="faq-item">
-        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer1">¿Cuánto tiempo se tarda en crear una página web?</button></h3>
-        <div class="faq-answer" id="faqAnswer1" hidden><p>Depende del tamaño, las funcionalidades y del material disponible. Tras definir el alcance y recibir los contenidos, se puede concretar un plazo para el proyecto.</p></div>
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer1">¿Qué incluye la tienda online básica?</button></h3>
+        <div class="faq-answer" id="faqAnswer1" hidden><p>Incluye diseño adaptable a móviles y tablets, catálogo y fichas de producto, una estructura básica para gestionar pedidos y la publicación de la tienda.</p></div>
       </article>
       <article class="faq-item">
-        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer2">¿El dominio y el hosting están incluidos?</button></h3>
-        <div class="faq-answer" id="faqAnswer2" hidden><p>No están incluidos en las tarifas indicadas. El dominio, el hosting y otros servicios externos se contratan y presupuestan aparte.</p></div>
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer2">¿Cuál es el precio y qué gastos externos hay?</button></h3>
+        <div class="faq-answer" id="faqAnswer2" hidden><p>La creación cuesta desde 350 € y el mantenimiento mensual fijo es de 10 € por web. El dominio, el alojamiento y las comisiones de pago, si se necesitan, los cobran sus proveedores y no están incluidos.</p></div>
       </article>
       <article class="faq-item">
-        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer3">¿Las páginas web se adaptan a móviles?</button></h3>
-        <div class="faq-answer" id="faqAnswer3" hidden><p>Sí. La adaptación a móviles y tablets forma parte del enfoque de diseño de las páginas web.</p></div>
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer3">¿Cuánto se tarda en crear la tienda?</button></h3>
+        <div class="faq-answer" id="faqAnswer3" hidden><p>El plazo depende del material disponible y de los productos que haya que preparar. Lo concretaremos antes de empezar.</p></div>
       </article>
       <article class="faq-item">
-        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer4">¿Puedo solicitar modificaciones?</button></h3>
-        <div class="faq-answer" id="faqAnswer4" hidden><p>Podemos revisar los cambios que necesites. Las modificaciones y el trabajo adicional se valoran según el alcance antes de realizarlos.</p></div>
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer4">¿Qué incluye el mantenimiento?</button></h3>
+        <div class="faq-answer" id="faqAnswer4" hidden><p>Por 10 € al mes se corrigen errores y se añaden los cambios o cosas nuevas que solicites para tu web, sin cobrarte extras por esas peticiones.</p></div>
       </article>
       <article class="faq-item">
-        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer5">¿Ofreces mantenimiento web?</button></h3>
-        <div class="faq-answer" id="faqAnswer5" hidden><p>El mantenimiento web no está detallado en las tarifas publicadas. Puedes consultar las necesidades de tu sitio para valorar el alcance y el presupuesto.</p></div>
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer5">¿Puede subir la cuota o haber cargos extra?</button></h3>
+        <div class="faq-answer" id="faqAnswer5" hidden><p>No. La cuota de mantenimiento es fija: 10 € al mes por web. Las correcciones de errores y los cambios que solicites no tienen cargos adicionales ni subidas de precio.</p></div>
       </article>
       <article class="faq-item">
-        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer6">¿Puedo añadir contenido a mi web posteriormente?</button></h3>
-        <div class="faq-answer" id="faqAnswer6" hidden><p>Sí, se pueden valorar nuevas secciones o contenidos cuando los necesites. El trabajo adicional se presupuesta aparte según lo que quieras añadir.</p></div>
+        <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faqAnswer6">¿La web se verá bien en móviles?</button></h3>
+        <div class="faq-answer" id="faqAnswer6" hidden><p>Sí. La tienda se diseña para adaptarse a móviles, tablets y ordenadores.</p></div>
       </article>
     </div>
   </div>
@@ -639,11 +488,11 @@
 <section id="contacto">
   <div class="container">
     <div class="cta-banner">
-      <h2>¿Hablamos de tu proyecto?</h2>
-      <p>Cuéntame qué necesitas y revisaremos el alcance para preparar un presupuesto claro, sin compromiso.</p>
+      <h2>¿Creamos tu tienda online?</h2>
+      <p>Escríbeme y hablamos de tu tienda básica desde 350 €, con mantenimiento fijo de 10 € al mes.</p>
       <div class="hero-cta" style="justify-content:center">
         <a href="https://wa.me/34XXXXXXXXX" class="btn btn-primary" target="_blank" rel="noopener noreferrer">💬 Solicitar presupuesto por WhatsApp</a>
-        <a href="mailto:hola@tudominio.com?subject=Solicitud%20de%20presupuesto%20-%20TechSoluciones" class="btn btn-ghost">✉️ Solicitar presupuesto por email</a>
+        <a href="mailto:hola@tudominio.com?subject=Solicitud%20de%20tienda%20online%20-%20TechSoluciones" class="btn btn-ghost">✉️ Solicitar presupuesto por email</a>
       </div>
     </div>
   </div>
@@ -658,16 +507,14 @@
         <div class="logo" style="margin-bottom:14px">
           <span class="logo-mark">TS</span> TechSoluciones
         </div>
-        <p>Técnico informático freelance. Soluciones completas para particulares, autónomos y pequeños negocios.</p>
+        <p>Creación de tiendas online básicas con mantenimiento web mensual.</p>
       </div>
       <div>
-        <h4>Servicios</h4>
-        <a href="#servicios">Diseño web</a>
-        <a href="#servicios">Reparación PC</a>
-        <a href="#servicios">Redes</a>
-        <a href="#servicios">Soporte técnico</a>
-        <a href="#proyectos">Mis proyectos</a>
-        <a href="#precios">Tarifas</a>
+        <h4>Tienda online</h4>
+        <a href="#servicios">Qué incluye</a>
+        <a href="#proyectos">Ejemplo visual</a>
+        <a href="#precios">Precio</a>
+        <a href="#packs">Mantenimiento</a>
       </div>
       <div>
         <h4>Contacto</h4>
@@ -678,7 +525,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="currentYear">2026</span> TechSoluciones. Todos los derechos reservados.</span>
-      <span>Hecho con cariño y mucho café ☕</span>
+      <span>Tienda online básica desde 350 €</span>
     </div>
   </div>
 </footer>
@@ -723,19 +570,6 @@
         button.setAttribute('aria-expanded', 'true');
         document.getElementById(button.getAttribute('aria-controls')).hidden = false;
       }
-    });
-  });
-
-  // Los botones de muestra pueden enlazarse a una URL real cuando esté publicada.
-  document.querySelectorAll('[data-project-url]').forEach(button => {
-    button.addEventListener('click', () => {
-      const projectUrl = button.dataset.projectUrl;
-      if (projectUrl) {
-        window.open(projectUrl, '_blank', 'noopener,noreferrer');
-        return;
-      }
-      button.textContent = 'Enlace no disponible';
-      window.setTimeout(() => { button.textContent = 'Ver proyecto'; }, 2400);
     });
   });
 
