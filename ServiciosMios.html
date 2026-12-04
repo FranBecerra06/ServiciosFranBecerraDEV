@@ -240,16 +240,6 @@
   .footer-grid a:hover{color:var(--brand)}
   .footer-bottom{border-top:1px solid var(--line); padding-top:22px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
 
-  /* ---------- WHATSAPP FLOAT ---------- */
-  .wa-float{
-    position:fixed; bottom:24px; right:24px; z-index:60;
-    width:58px; height:58px; border-radius:50%;
-    background:#258a54;
-    display:grid; place-items:center; color:#fff; font-size:1.6rem;
-    transition:.3s;
-  }
-  .wa-float:hover{background:#1e7547}
-
   /* ---------- RESPONSIVE ---------- */
   @media (max-width: 960px){
     .hero-grid{grid-template-columns:1fr; gap:40px}
@@ -271,7 +261,6 @@
     .hero{padding:60px 0 40px}
     .footer-grid{grid-template-columns:1fr}
     .cta-banner{padding:36px 22px}
-    .wa-float{right:16px; bottom:16px; width:54px; height:54px}
     .price-list li{gap:16px}
     .pricing-group + .pricing-group{margin-top:46px}
   }
@@ -631,7 +620,7 @@
         <a href="#servicios">Soporte técnico</a>
         <a href="#proyectos">Mis proyectos</a>
         <a href="#precios">Tarifas</a>
-      </div>
+      </div>; 
       <div>
         <h4>Contacto</h4>
         <a href="https://wa.me/34622142066" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -644,8 +633,6 @@
     </div>
   </div>
 </footer>
-
-<a href="https://wa.me/34622142066" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Solicitar presupuesto por WhatsApp">💬</a>
 
 <script>
   // Menú móvil
