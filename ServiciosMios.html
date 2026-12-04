@@ -227,10 +227,14 @@
   .cta-banner{
     background:var(--card);
     border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:var(--radius);
-    padding:40px; text-align:left;
+    padding:40px; text-align:left; display:flex; align-items:center; justify-content:space-between; gap:32px;
   }
   .cta-banner h2{font-family:inherit; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:-.035em; margin-bottom:12px}
-  .cta-banner p{color:var(--muted); max-width:600px; margin:0 0 24px}
+  .cta-copy{flex:1}
+  .cta-banner p{color:var(--muted); max-width:600px}
+  .btn-whatsapp{flex:none; padding:15px 20px; background:#25d366; color:#082b16; font-size:1rem; font-weight:750}
+  .btn-whatsapp:hover{background:#45df7c}
+  .whatsapp-arrow{font-size:1.2rem; line-height:1}
 
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--line); padding:50px 0 30px; color:var(--muted); font-size:.9rem}
@@ -260,7 +264,8 @@
     .feature-list{grid-template-columns:1fr}
     .hero{padding:60px 0 40px}
     .footer-grid{grid-template-columns:1fr}
-    .cta-banner{padding:36px 22px}
+    .cta-banner{padding:36px 22px; flex-direction:column; align-items:stretch; gap:22px}
+    .btn-whatsapp{width:100%; justify-content:center}
     .price-list li{gap:16px}
     .pricing-group + .pricing-group{margin-top:46px}
   }
@@ -592,12 +597,13 @@
 <section id="contacto">
   <div class="container">
     <div class="cta-banner">
-      <h2>¿Lo vemos?</h2>
-      <p>Escríbeme y cuéntame qué necesitas. Te responderé con una propuesta y un precio antes de empezar.</p>
-      <div class="hero-cta">
-        <a href="https://wa.me/34622142066" class="btn btn-primary" target="_blank" rel="noopener noreferrer">💬 Solicitar presupuesto por WhatsApp</a>
-        <a href="mailto:fbecerragarcia1704@gmail.com?subject=Solicitud%20de%20presupuesto%20-%20FranBecerraDEV" class="btn btn-ghost">✉️ Solicitar presupuesto por email</a>
+      <div class="cta-copy">
+        <h2>¿Lo vemos?</h2>
+        <p>Cuéntame qué necesitas por WhatsApp. Te responderé con una propuesta y un precio antes de empezar.</p>
       </div>
+      <a href="https://wa.me/34622142066?text=Hola%2C%20quiero%20pedir%20un%20presupuesto." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">
+        Pedir presupuesto por WhatsApp <span class="whatsapp-arrow" aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </section>
