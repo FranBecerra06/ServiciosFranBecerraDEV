@@ -167,10 +167,10 @@
   .price-card h3{font-family:inherit; font-size:1.15rem; letter-spacing:-.015em; margin-bottom:6px}
   .price-card .sub{color:var(--muted); font-size:.88rem; margin-bottom:20px}
   .price-list{list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:22px}
-  .price-list li{display:flex; justify-content:space-between; font-size:.92rem; padding-bottom:10px; border-bottom:1px dashed var(--line)}
+  .price-list li{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; font-size:.92rem; padding-bottom:10px; border-bottom:1px dashed var(--line)}
   .price-list li:last-child{border-bottom:0; padding-bottom:0}
-  .price-list li span:first-child{color:var(--muted)}
-  .price-list li span:last-child{font-weight:700; color:var(--text)}
+  .price-list li span:first-child{flex:1; color:var(--muted)}
+  .price-list li span:last-child{flex-shrink:0; color:var(--text); font-weight:700; text-align:right; white-space:nowrap}
   .price-card .note{font-size:.8rem; color:var(--muted); margin-top:10px}
   .web-price-card{display:flex; flex-direction:column; min-height:100%}
   .web-price-card .price-amount{font-family:inherit; font-size:1.55rem; font-weight:700; color:var(--brand); margin:4px 0 12px}
@@ -203,7 +203,37 @@
   .project-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
   .project-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; transition:border-color .18s ease}
   .project-card:hover{border-color:rgba(168,207,104,.4)}
-  .project-preview{width:100%; aspect-ratio:16/10; display:block; background:#101410; filter:saturate(.62)}
+  .project-preview{position:relative; width:100%; aspect-ratio:16/10; display:block; overflow:hidden; background:#101410}
+  .project-preview-viewport{position:absolute; inset:0; overflow:hidden; pointer-events:none; filter:blur(2px) brightness(.72); transform:scale(1.03)}
+  .project-preview-viewport iframe{position:absolute; top:0; left:0; width:357.142857%; height:1500px; border:0; transform:scale(.28); transform-origin:top left; pointer-events:none}
+  .project-preview-prompt{position:absolute; inset:0; z-index:1; display:grid; place-items:center; padding:16px; background:rgba(0,0,0,.2); pointer-events:none}
+  .project-preview-toggle{pointer-events:auto; justify-content:center; padding:11px 16px; border:1px solid rgba(225,237,226,.25); white-space:nowrap}
+  body.project-lightbox-open{overflow:hidden}
+  .project-lightbox[hidden]{display:none}
+  .project-lightbox{position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:clamp(8px,2vw,24px); background:rgba(0,0,0,.84); opacity:0; transition:opacity .3s ease}
+  .project-lightbox-backdrop{position:absolute; inset:0}
+  .project-lightbox.is-open{opacity:1}
+  .project-lightbox-dialog{position:relative; z-index:1; display:flex; flex-direction:column; width:min(1500px,100%); height:min(1000px,100%); min-height:0; overflow:hidden; border:1px solid var(--line); border-radius:12px; background:var(--card); box-shadow:0 24px 90px rgba(0,0,0,.55); transform:scale(.3); transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  .project-lightbox.is-open .project-lightbox-dialog{transform:scale(1)}
+  .project-lightbox-header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 16px; border-bottom:1px solid var(--line)}
+  .project-lightbox-header h2{font-size:1rem; margin:0}
+  .project-lightbox-actions{display:flex; align-items:center; gap:10px}
+  .project-lightbox-actions .btn{padding:9px 13px; font-size:.86rem; white-space:nowrap}
+  .project-lightbox-actions .btn-ghost{background:transparent; color:var(--text)}
+  .project-lightbox-frame{position:relative; flex:1; min-height:0; background:#fff}
+  .project-lightbox-loading[hidden]{display:none}
+  .project-lightbox-loading{position:absolute; inset:0; z-index:1; display:grid; place-items:center; margin:0; background:#fff; color:#27354c; font-weight:600}
+  .project-lightbox-frame iframe{position:static; display:block; width:100%; height:100%; border:0; transform:none; pointer-events:none}
+  @media (prefers-reduced-motion:reduce){
+    .project-lightbox,.project-lightbox-dialog{transition:none}
+    .project-lightbox-dialog{transform:none}
+  }
+  @media (max-width:480px){
+    .project-lightbox-header{padding:10px; justify-content:flex-end}
+    .project-lightbox-header h2{display:none}
+    .project-lightbox-actions{width:100%; justify-content:space-between}
+    .project-lightbox-actions .btn{flex:1; justify-content:center; padding:9px 8px; font-size:.8rem}
+  }
   .project-content{padding:24px}
   .project-label{display:inline-block; padding:4px 8px; margin-bottom:12px; border:1px solid var(--line); border-radius:4px; color:var(--brand); font:600 .72rem ui-monospace, SFMono-Regular, Consolas, monospace}
   .project-content h3{font-family:inherit; font-size:1.15rem; letter-spacing:-.02em; margin-bottom:8px}
@@ -323,6 +353,7 @@
       <div class="hc-item"><span>Mantenimiento web</span><b>10 €/mes</b></div>
       <div class="hc-item"><span>Montaje PC gaming</span><b>60-90 €</b></div>
       <div class="hc-item"><span>Limpieza portátil</span><b>30-45 €</b></div>
+      <div class="hc-item"><span>Limpieza de consolas</span><b>desde 20 €</b></div>
       <a class="hc-link" href="#precios">Ver todas las tarifas →</a>
     </div>
   </div>
@@ -371,6 +402,13 @@
       </article>
 
       <article class="service">
+        <div class="service-icon" aria-hidden="true">CONS</div>
+        <h3>Limpieza de consolas</h3>
+        <p>Limpieza interna y mantenimiento preventivo de PlayStation y Xbox. El precio depende de la generación y del trabajo necesario.</p>
+        <div class="price">Limpiezas desde 20 €</div>
+      </article>
+
+      <article class="service">
         <div class="service-icon" aria-hidden="true">OS</div>
         <h3>Software y Windows</h3>
         <p>Instalación de Windows, formateo, eliminación de malware y configuración de software.</p>
@@ -399,19 +437,26 @@
     </div>
     <div class="project-grid">
       <article class="project-card">
-        <svg class="project-preview" viewBox="0 0 640 400" role="img" aria-labelledby="demoOneTitle" xmlns="http://www.w3.org/2000/svg">
-          <title id="demoOneTitle">Vista ilustrativa de una web corporativa de demostración</title>
-          <defs><linearGradient id="demoOne" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#12344a"/><stop offset="1" stop-color="#222044"/></linearGradient></defs>
-          <rect width="640" height="400" fill="url(#demoOne)"/><rect x="34" y="28" width="572" height="344" rx="14" fill="#101827" stroke="#40516b"/>
-          <circle cx="55" cy="48" r="5" fill="#fb7185"/><circle cx="73" cy="48" r="5" fill="#fbbf24"/><circle cx="91" cy="48" r="5" fill="#34d399"/>
-          <rect x="58" y="82" width="210" height="14" rx="7" fill="#22d3ee"/><rect x="58" y="118" width="255" height="25" rx="5" fill="#e5e7eb"/><rect x="58" y="154" width="185" height="10" rx="5" fill="#718096"/><rect x="58" y="173" width="202" height="10" rx="5" fill="#718096"/><rect x="58" y="211" width="104" height="32" rx="16" fill="#a78bfa"/>
-          <rect x="361" y="105" width="198" height="155" rx="12" fill="#17283c"/><circle cx="460" cy="159" r="34" fill="#22d3ee" opacity=".8"/><rect x="390" y="211" width="138" height="9" rx="4" fill="#91a4ba"/><rect x="390" y="229" width="104" height="8" rx="4" fill="#64748b"/>
-          <rect x="58" y="292" width="150" height="48" rx="8" fill="#17283c"/><rect x="228" y="292" width="150" height="48" rx="8" fill="#17283c"/><rect x="398" y="292" width="150" height="48" rx="8" fill="#17283c"/>
-        </svg>
+        <div class="project-preview" data-project-preview>
+          <div class="project-preview-viewport" data-preview-home>
+            <iframe
+              src="https://hincasur.es/"
+              id="hincasurSitePreview"
+              title="Vista previa del sitio web de Hincasur"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+              referrerpolicy="no-referrer"
+              tabindex="-1"
+              aria-hidden="true"></iframe>
+          </div>
+          <div class="project-preview-prompt">
+            <button class="project-preview-toggle btn btn-primary" type="button" data-preview-toggle aria-controls="hincasurPreviewDialog" aria-expanded="false" aria-haspopup="dialog">Ver muestra de la página web</button>
+          </div>
+        </div>
         <div class="project-content">
-          <span class="project-label">MAQUETA</span>
-          <h3>Web de servicios</h3>
-          <p>Una página para explicar qué ofrece un negocio y cómo contactar.</p>
+          <span class="project-label">PROYECTO REAL</span>
+          <h3>Web corporativa Hincasur</h3>
+          <p>Web para una empresa especializada en perforaciones, limpieza y mantenimiento, con servicios en Andalucía y el sur de Portugal.</p>
           <div class="project-type">Tipo: web corporativa</div>
           <button class="btn btn-ghost project-link" type="button" data-project-url="https://hincasur.es/" aria-live="polite">Ver proyecto</button>
         </div>
@@ -490,7 +535,21 @@
             <li><span>Asistencia presencial (1 hora)</span><span>20 €</span></li>
           </ul>
         </article>
+        <article class="price-card">
+          <h3>Consolas</h3>
+          <p class="sub">Limpieza interna y mantenimiento preventivo</p>
+          <ul class="price-list">
+            <li><span>Limpieza PlayStation 1-4</span><span>20 €</span></li>
+            <li><span>Limpieza PlayStation 5</span><span>25 €</span></li>
+            <li><span>Limpieza Xbox original, 360 y One</span><span>20 €</span></li>
+            <li><span>Limpieza Xbox Series S/X</span><span>25 €</span></li>
+            <li><span>Mantenimiento PlayStation 1-4 / Xbox hasta One</span><span>30 €</span></li>
+            <li><span>Mantenimiento PlayStation 5 / Xbox Series S/X</span><span>35 €</span></li>
+          </ul>
+          <p class="note">El mantenimiento incluye limpieza interna y revisión general. Reparaciones, piezas y componentes se presupuestan aparte.</p>
+        </article>
       </div>
+      <p class="pack-note">Los precios de consolas pueden variar según el modelo y su estado. Confirmaré el importe antes de empezar.</p>
     </div>
 
     <div class="pricing-group">
@@ -551,6 +610,11 @@
         <div class="big-price">35 €</div>
       </div>
       <div class="pack">
+        <h3>Consola a punto</h3>
+        <p class="desc">Limpieza interna y revisión preventiva de PlayStation o Xbox. El precio depende de la generación; no incluye reparaciones ni piezas.</p>
+        <div class="big-price">30-35 €</div>
+      </div>
+      <div class="pack">
         <h3>Mantenimiento mensual</h3>
         <p class="desc">Revisión y asistencia básica mensual; tareas y alcance acordados previamente.</p>
         <div class="big-price">35 €<small>/mes</small></div>
@@ -608,6 +672,28 @@
   </div>
 </section>
 </main>
+
+<div class="project-lightbox" data-project-lightbox hidden>
+  <div class="project-lightbox-backdrop" aria-hidden="true"></div>
+  <div class="project-lightbox-dialog" id="hincasurPreviewDialog" data-lightbox-dialog role="dialog" aria-modal="true" aria-labelledby="hincasurPreviewDialogTitle" tabindex="-1">
+    <div class="project-lightbox-header">
+      <h2 id="hincasurPreviewDialogTitle">Vista previa de Hincasur</h2>
+      <div class="project-lightbox-actions">
+        <button class="btn btn-ghost" type="button" data-lightbox-close>Volver</button>
+        <a class="btn btn-primary" href="https://hincasur.es/" target="_blank" rel="noopener noreferrer">Entrar en el proyecto</a>
+      </div>
+    </div>
+    <div class="project-lightbox-frame" data-lightbox-frame>
+      <p class="project-lightbox-loading" data-project-loading role="status">Cargando la web de Hincasur…</p>
+      <iframe
+        data-full-project-preview
+        title="Vista ampliada del sitio web de Hincasur"
+        sandbox="allow-scripts allow-same-origin"
+        referrerpolicy="no-referrer"
+        tabindex="-1"></iframe>
+    </div>
+  </div>
+</div>
 
 <!-- ===== FOOTER ===== -->
 <footer>
@@ -681,7 +767,107 @@
     });
   });
 
-  // Los botones de muestra pueden enlazarse a una URL real cuando esté publicada.
+  const projectLightbox = document.querySelector('[data-project-lightbox]');
+  const projectLightboxDialog = projectLightbox.querySelector('[data-lightbox-dialog]');
+  const projectLightboxFrame = projectLightbox.querySelector('[data-lightbox-frame]');
+  const fullProjectPreview = projectLightboxFrame.querySelector('[data-full-project-preview]');
+  const projectPreviewLoading = projectLightboxFrame.querySelector('[data-project-loading]');
+  let activeProjectPreview = null;
+  let previousFocusTarget = null;
+  let projectLightboxCloseTimer = 0;
+
+  fullProjectPreview.addEventListener('load', () => {
+    if (fullProjectPreview.src === 'https://hincasur.es/') {
+      projectPreviewLoading.hidden = true;
+    }
+  });
+
+  const finishClosingProjectPreview = () => {
+    window.clearTimeout(projectLightboxCloseTimer);
+    projectLightboxCloseTimer = 0;
+
+    if (activeProjectPreview) {
+      activeProjectPreview.querySelector('[data-preview-toggle]').setAttribute('aria-expanded', 'false');
+    }
+
+    fullProjectPreview.removeAttribute('src');
+    projectLightbox.hidden = true;
+    delete projectLightbox.dataset.closing;
+    document.body.classList.remove('project-lightbox-open');
+
+    if (previousFocusTarget && previousFocusTarget !== document.body && previousFocusTarget.isConnected) {
+      previousFocusTarget.focus({ preventScroll: true });
+    }
+
+    activeProjectPreview = null;
+    previousFocusTarget = null;
+  };
+
+  const closeProjectPreview = () => {
+    if (projectLightbox.hidden || projectLightbox.dataset.closing === 'true') return;
+
+    projectLightbox.dataset.closing = 'true';
+    const wasOpen = projectLightbox.classList.contains('is-open');
+    projectLightbox.classList.remove('is-open');
+
+    if (!wasOpen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishClosingProjectPreview();
+    } else {
+      projectLightboxCloseTimer = window.setTimeout(finishClosingProjectPreview, 350);
+    }
+  };
+
+  projectLightbox.addEventListener('transitionend', event => {
+    if (event.target === projectLightbox && event.propertyName === 'opacity' && !projectLightbox.classList.contains('is-open')) {
+      finishClosingProjectPreview();
+    }
+  });
+
+  projectLightbox.querySelectorAll('[data-lightbox-close]').forEach(button => {
+    button.addEventListener('click', closeProjectPreview);
+  });
+
+  projectLightbox.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeProjectPreview();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusable = Array.from(projectLightbox.querySelectorAll('button:not([disabled]), a[href], iframe:not([tabindex="-1"])'));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === projectLightboxDialog)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || document.activeElement === projectLightboxDialog)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  const openProjectPreview = preview => {
+    if (!projectLightbox.hidden) return;
+
+    activeProjectPreview = preview;
+    previousFocusTarget = document.activeElement;
+    projectPreviewLoading.hidden = false;
+    fullProjectPreview.src = preview.querySelector('[data-preview-home] iframe').src;
+    preview.querySelector('[data-preview-toggle]').setAttribute('aria-expanded', 'true');
+    projectLightbox.hidden = false;
+    document.body.classList.add('project-lightbox-open');
+
+    projectLightbox.getBoundingClientRect();
+    projectLightbox.classList.add('is-open');
+    projectLightboxDialog.focus({ preventScroll: true });
+  };
+
+  document.querySelectorAll('[data-project-preview]').forEach(preview => {
+    preview.querySelector('[data-preview-toggle]').addEventListener('click', () => openProjectPreview(preview));
+  });
+
+  // Abre el proyecto vinculado en una pestaña independiente.
   document.querySelectorAll('[data-project-url]').forEach(button => {
     button.addEventListener('click', () => {
       const projectUrl = button.dataset.projectUrl;
